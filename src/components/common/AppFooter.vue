@@ -187,7 +187,7 @@ onMounted(() => {
   position: relative;
   background: linear-gradient(135deg, 
     map-get($ancient-colors, ink-gray) 0%, 
-    map-get($ancient-colors, charcoal) 50%, 
+    map-get($ancient-colors, ink-black) 50%, 
     map-get($ancient-colors, ink-gray) 100%);
   color: map-get($ancient-colors, ivory);
   overflow: hidden;
@@ -230,7 +230,7 @@ onMounted(() => {
     margin-bottom: map-get($spacing, lg);
 
     .section-title {
-      font-family: map-get($font-family-title, title);
+      font-family: $font-family-title;
       font-size: map-get($font-sizes, title-medium);
       margin-bottom: map-get($spacing, sm);
     }
@@ -253,7 +253,7 @@ onMounted(() => {
 
     p {
       margin-bottom: map-get($spacing, sm);
-      font-family: map-get($font-family-ancient, ancient);
+      font-family: $font-family-ancient;
       font-size: map-get($font-sizes, body-medium);
       color: rgba(255, 255, 255, 0.9);
     }
@@ -284,7 +284,7 @@ onMounted(() => {
 
   .link-group {
     .group-title {
-      font-family: map-get($font-family-title, title);
+      font-family: $font-family-title;
       font-size: map-get($font-sizes, body-medium);
       color: map-get($ancient-colors, primary-amber);
       margin-bottom: map-get($spacing, md);
@@ -329,7 +329,7 @@ onMounted(() => {
     }
 
     h4 {
-      font-family: map-get($font-family-title, title);
+      font-family: $font-family-title;
       font-size: map-get($font-sizes, body-medium);
       color: map-get($ancient-colors, primary-amber);
       margin-bottom: map-get($spacing, xs);
@@ -385,7 +385,7 @@ onMounted(() => {
 
   .newsletter {
     h4 {
-      font-family: map-get($font-family-title, title);
+      font-family: $font-family-title;
       font-size: map-get($font-sizes, body-medium);
       color: map-get($ancient-colors, primary-amber);
       margin-bottom: map-get($spacing, sm);

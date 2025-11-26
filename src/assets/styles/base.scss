@@ -17,7 +17,7 @@ html {
 }
 
 body {
-  font-family: map-get($font-family-modern, modern);
+  font-family: $font-family-modern;
   font-size: map-get($font-sizes, body-medium);
   line-height: 1.6;
   color: map-get($ancient-colors, ink-black);
@@ -27,7 +27,7 @@ body {
 
 // 古风文字样式
 h1, h2, h3, h4, h5, h6 {
-  font-family: map-get($font-family-title, title);
+  font-family: $font-family-title;
   font-weight: 400;
   line-height: 1.3;
   margin-bottom: map-get($spacing, md);
@@ -63,7 +63,7 @@ a {
   align-items: center;
   justify-content: center;
   padding: map-get($spacing, sm) map-get($spacing, lg);
-  font-family: map-get($font-family-ancient, ancient);
+  font-family: $font-family-ancient;
   font-size: map-get($font-sizes, body-medium);
   border: 2px solid map-get($ancient-colors, primary-amber);
   border-radius: map-get($border-radius, sm);

@@ -127,7 +127,7 @@ onUnmounted(() => {
     gap: map-get($spacing, sm);
 
     .logo-text {
-      font-family: map-get($font-family-title, title);
+      font-family: $font-family-title;
       font-size: map-get($font-sizes, title-medium);
       font-weight: bold;
       letter-spacing: 0.1em;
@@ -170,7 +170,7 @@ onUnmounted(() => {
   align-items: center;
   gap: map-get($spacing, sm);
   padding: map-get($spacing, sm) map-get($spacing, md);
-  font-family: map-get($font-family-ancient, ancient);
+  font-family: $font-family-ancient;
   font-size: map-get($font-sizes, body-medium);
   color: map-get($ancient-colors, brown-dark);
   text-decoration: none;
