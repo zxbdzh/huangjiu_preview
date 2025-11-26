@@ -260,7 +260,7 @@ git commit -m "chore: 构建过程或辅助工具的变动"
 - **背景样式统一**: 统一了所有组件的背景容器结构，避免样式冲突
 - **Unity交互改进**: 全屏按钮现在通过postMessage与Unity实例通信，而不是直接全屏iframe
 - **用户体验**: 隐藏了Unity iframe的滚动条，提供更沉浸的体验
-- **UI布局优化**: 移除了HeroSection中的装饰性波浪分隔符，调整组件间距为更合理的3xl，并为最后一个组件增加底部间距
+- **UI布局优化**: 移除了HeroSection中的装饰性波浪分隔符，调整组件间距为更合理的3xl，并为PurchaseSection和AppFooter增加底部间距
 
 ### 技术债务清理
 - 移除了重复的CSS样式定义
