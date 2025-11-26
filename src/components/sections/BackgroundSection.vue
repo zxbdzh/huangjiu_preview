@@ -195,7 +195,7 @@ onMounted(() => {
 
 .background-section {
   position: relative;
-  padding: map-get($spacing, 5xl) 0;
+  padding: map-get($spacing, 3xl) 0;
   background: linear-gradient(135deg, 
     map-get($ancient-colors, cream) 0%, 
     map-get($ancient-colors, ivory) 50%, 
