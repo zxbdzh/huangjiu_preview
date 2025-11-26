@@ -441,3 +441,40 @@ a {
 .items-center { align-items: center; }
 .items-start { align-items: flex-start; }
 .items-end { align-items: flex-end; }
+
+// 涟漪效果样式
+.ripple-effect {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6);
+  transform: scale(0);
+  animation: none;
+  pointer-events: none;
+}
+
+// 视差效果类
+.parallax-slow {
+  will-change: transform;
+}
+
+.parallax-medium {
+  will-change: transform;
+}
+
+// 背景色渐入动画
+.bg-fade-in {
+  animation: backgroundFadeIn 2.5s ease-out forwards;
+}
+
+@keyframes backgroundFadeIn {
+  0% {
+    background-color: #424242;
+  }
+  100% {
+    background-color: #FFFFF0;
+  }
+}
+
+main .ancient-container {
+  margin-bottom: 100px;
+}
