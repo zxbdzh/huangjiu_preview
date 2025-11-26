@@ -32,9 +32,9 @@
       var warningBanner = document.querySelector("#unity-warning");
 
       // Shows a temporary message banner/ribbon for a few seconds, or
-      // a permanent error message on top of the canvas if type=='error'.
+      // a permanent error message on top of canvas if type=='error'.
       // If type=='warning', a yellow highlight color is used.
-      // Modify or remove this function to customize the visually presented
+      // Modify or remove this function to customize visually presented
       // way that non-critical warnings and error messages are presented to the
       // user.
       function unityShowBanner(msg, type) {
@@ -69,20 +69,20 @@
       };
 
       // By default, Unity keeps WebGL canvas render target size matched with
-      // the DOM size of the canvas element (scaled by window.devicePixelRatio)
+      // DOM size of canvas element (scaled by window.devicePixelRatio)
       // Set this to false if you want to decouple this synchronization from
       // happening inside the engine, and you would instead like to size up
-      // the canvas DOM size and WebGL render target sizes yourself.
+      // canvas DOM size and WebGL render target sizes yourself.
       // config.matchWebGLToCanvasSize = false;
 
       // If you would like all file writes inside Unity Application.persistentDataPath
-      // directory to automatically persist so that the contents are remembered when
-      // the user revisits the site the next time, uncomment the following line:
+      // directory to automatically persist so that the contents are remembered when the
+      // user revisits the site the next time, uncomment the following line:
       // config.autoSyncPersistentDataPath = true;
       // This autosyncing is currently not the default behavior to avoid regressing
       // existing user projects that might rely on the earlier manual
-      // JS_FileSystem_Sync() behavior, but in future Unity version, this will be
-      // expected to change.
+      // JS_FileSystem_Sync() behavior, but in a future Unity version, this will
+      // be expected to change.
 
       if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
         // Mobile device style: fill the whole browser client area with the game canvas:
@@ -100,7 +100,7 @@
 
         unityShowBanner('WebGL builds are not supported on mobile devices.');
       } else {
-        // Desktop style: Render the game canvas in a window that can be maximized to fullscreen:
+        // Desktop style: render the game in a window that can be maximized to fullscreen:
 
         canvas.style.width = "960px";
         canvas.style.height = "600px";
@@ -118,6 +118,18 @@
           fullscreenButton.onclick = () => {
             unityInstance.SetFullscreen(1);
           };
+          
+          // 监听来自父窗口的消息，用于触发全屏
+          window.addEventListener('message', function(event) {
+            // 处理不同格式的全屏消息
+            if (event.data === 'toggleFullscreen' || 
+                event.data === 'triggerFullscreen' || 
+                (event.data && event.data.type === 'fullscreen')) {
+              console.log('Received fullscreen request, triggering Unity fullscreen');
+              unityInstance.SetFullscreen(1);
+            }
+          });
+          
         }).catch((message) => {
           alert(message);
         });

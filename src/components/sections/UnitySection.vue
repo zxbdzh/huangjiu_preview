@@ -214,9 +214,21 @@ const retryLoading = () => {
 }
 
 const toggleFullscreen = () => {
-  // 向Unity实例发送全屏消息
+  // 向Unity实例发送全屏消息，触发Unity内部的全屏功能
   if (unityFrame.value && unityFrame.value.contentWindow) {
-    unityFrame.value.contentWindow.postMessage('toggleFullscreen', '*')
+    // 发送消息让Unity内部执行全屏操作
+    unityFrame.value.contentWindow.postMessage({
+      type: 'fullscreen'
+    }, '*')
+    
+    // 备用方案：直接调用Unity的全屏函数
+    setTimeout(() => {
+      try {
+        unityFrame.value?.contentWindow?.postMessage('triggerFullscreen', '*')
+      } catch (error) {
+        console.log('Fullscreen trigger failed:', error)
+      }
+    }, 100)
   }
 }
 
@@ -324,11 +336,24 @@ onMounted(async () => {
   height: 100%;
   border: none;
   background: transparent;
+  /* 完全隐藏滚动条 - 所有浏览器兼容 */
   scrollbar-width: none; /* Firefox */
   -ms-overflow-style: none; /* IE and Edge */
+  overflow: hidden; /* 强制隐藏滚动条 */
   
   &::-webkit-scrollbar {
     display: none; /* Chrome, Safari, Opera */
+    width: 0;
+    height: 0;
+  }
+  
+  /* 额外的样式确保滚动条完全隐藏 */
+  &::-webkit-scrollbar-track {
+    display: none;
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    display: none;
   }
 }
 
