@@ -27,11 +27,14 @@ onMounted(() => {
   </div>
 </template>
 
-<style>
+<style scoped lang="scss">
+@import '@/assets/styles/variables.scss';
+
 #app {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  padding-bottom: map-get($spacing, 4xl);
 }
 
 .main-content {
