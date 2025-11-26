@@ -423,7 +423,7 @@ onMounted(() => {
 
 .footer-bottom {
   border-top: 1px solid rgba(212, 175, 55, 0.2);
-  padding: map-get($spacing, lg) 0;
+  padding: map-get($spacing, lg) 0 map-get($spacing, 3xl) 0;
 
   .bottom-content {
     display: flex;
