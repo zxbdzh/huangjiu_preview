@@ -1,0 +1,427 @@
+@import './variables.scss';
+
+// 古风重置样式
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: map-get($font-family-modern, modern);
+  font-size: map-get($font-sizes, body-medium);
+  line-height: 1.6;
+  color: map-get($ancient-colors, ink-black);
+  background-color: map-get($ancient-colors, ivory);
+  overflow-x: hidden;
+}
+
+// 古风文字样式
+h1, h2, h3, h4, h5, h6 {
+  font-family: map-get($font-family-title, title);
+  font-weight: 400;
+  line-height: 1.3;
+  margin-bottom: map-get($spacing, md);
+  color: map-get($ancient-colors, brown-dark);
+}
+
+h1 { font-size: map-get($font-sizes, title-hero); }
+h2 { font-size: map-get($font-sizes, title-large); }
+h3 { font-size: map-get($font-sizes, title-medium); }
+h4 { font-size: map-get($font-sizes, title-small); }
+h5 { font-size: map-get($font-sizes, body-large); }
+h6 { font-size: map-get($font-sizes, body-medium); }
+
+p {
+  margin-bottom: map-get($spacing, md);
+  line-height: 1.8;
+}
+
+a {
+  color: map-get($ancient-colors, primary-amber);
+  text-decoration: none;
+  transition: color map-get($duration, normal) map-get($easing, ease-ancient);
+  
+  &:hover {
+    color: map-get($ancient-colors, primary-amber-dark);
+    text-decoration: underline;
+  }
+}
+
+// 古风按钮基础样式
+.ancient-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: map-get($spacing, sm) map-get($spacing, lg);
+  font-family: map-get($font-family-ancient, ancient);
+  font-size: map-get($font-sizes, body-medium);
+  border: 2px solid map-get($ancient-colors, primary-amber);
+  border-radius: map-get($border-radius, sm);
+  background: transparent;
+  color: map-get($ancient-colors, primary-amber);
+  cursor: pointer;
+  transition: all map-get($duration, normal) map-get($easing, ease-ancient);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.2), transparent);
+    transition: left map-get($duration, slower) map-get($easing, ease-out-cubic);
+  }
+
+  &:hover {
+    background-color: map-get($ancient-colors, primary-amber);
+    color: map-get($ancient-colors, ivory);
+    box-shadow: map-get($shadows, ancient);
+    transform: translateY(-2px);
+
+    &::before {
+      left: 100%;
+    }
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  &.primary {
+    background-color: map-get($ancient-colors, primary-amber);
+    color: map-get($ancient-colors, ivory);
+
+    &:hover {
+      background-color: map-get($ancient-colors, primary-amber-dark);
+    }
+  }
+
+  &.secondary {
+    background-color: map-get($ancient-colors, brown-dark);
+    color: map-get($ancient-colors, ivory);
+    border-color: map-get($ancient-colors, brown-dark);
+
+    &:hover {
+      background-color: map-get($ancient-colors, brown-medium);
+      border-color: map-get($ancient-colors, brown-medium);
+    }
+  }
+
+  &.vermilion {
+    background-color: map-get($ancient-colors, vermilion);
+    color: map-get($ancient-colors, ivory);
+    border-color: map-get($ancient-colors, vermilion);
+
+    &:hover {
+      background-color: map-get($ancient-colors, vermilion-dark);
+      border-color: map-get($ancient-colors, vermilion-dark);
+    }
+  }
+}
+
+// 古风卡片样式
+.ancient-card {
+  background: map-get($ancient-colors, ivory);
+  border: 1px solid rgba(139, 69, 19, 0.1);
+  border-radius: map-get($border-radius, lg);
+  box-shadow: map-get($shadows, card);
+  padding: map-get($spacing, xl);
+  transition: all map-get($duration, normal) map-get($easing, ease-ancient);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, 
+      map-get($ancient-colors, primary-amber) 0%, 
+      map-get($ancient-colors, gold) 50%, 
+      map-get($ancient-colors, primary-amber) 100%);
+  }
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: map-get($shadows, medium);
+  }
+
+  &.decorated {
+    background-image: 
+      linear-gradient(45deg, transparent 48%, rgba(212, 175, 55, 0.1) 50%, transparent 52%),
+      linear-gradient(-45deg, transparent 48%, rgba(212, 175, 55, 0.1) 50%, transparent 52%);
+    background-size: 20px 20px;
+  }
+}
+
+// 古风容器样式
+.ancient-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 map-get($spacing, md);
+
+  @media (min-width: map-get($breakpoints, md)) {
+    padding: 0 map-get($spacing, lg);
+  }
+
+  @media (min-width: map-get($breakpoints, xl)) {
+    padding: 0 map-get($spacing, xl);
+  }
+}
+
+// 古风网格系统
+.ancient-grid {
+  display: grid;
+  gap: map-get($spacing, lg);
+
+  &-2 {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+
+  &-3 {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
+
+  &-4 {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+}
+
+// 古风背景纹理
+.ancient-texture {
+  &-cloud {
+    background-image: map-get($patterns, cloud-pattern);
+    background-repeat: repeat;
+  }
+
+  &-wave {
+    background-image: map-get($patterns, wave-pattern);
+    background-repeat: repeat-x;
+    background-position: bottom;
+  }
+}
+
+// 古风装饰元素
+.ancient-decoration {
+  &-divider {
+    height: 2px;
+    background: linear-gradient(90deg, 
+      transparent 0%, 
+      map-get($ancient-colors, primary-amber) 20%, 
+      map-get($ancient-colors, primary-amber) 80%, 
+      transparent 100%);
+    margin: map-get($spacing, xl) 0;
+    position: relative;
+
+    &::before,
+    &::after {
+      content: '◆';
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      color: map-get($ancient-colors, primary-amber);
+      font-size: map-get($font-sizes, body-small);
+    }
+
+    &::before {
+      left: 20%;
+    }
+
+    &::after {
+      right: 20%;
+    }
+  }
+
+  &-corner {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border: 2px solid map-get($ancient-colors, primary-amber);
+
+    &.top-left {
+      top: 10px;
+      left: 10px;
+      border-right: none;
+      border-bottom: none;
+    }
+
+    &.top-right {
+      top: 10px;
+      right: 10px;
+      border-left: none;
+      border-bottom: none;
+    }
+
+    &.bottom-left {
+      bottom: 10px;
+      left: 10px;
+      border-right: none;
+      border-top: none;
+    }
+
+    &.bottom-right {
+      bottom: 10px;
+      right: 10px;
+      border-left: none;
+      border-top: none;
+    }
+  }
+}
+
+// 古风文字效果
+.ancient-text {
+  &-gradient {
+    background: linear-gradient(135deg, 
+      map-get($ancient-colors, primary-amber) 0%, 
+      map-get($ancient-colors, gold) 50%, 
+      map-get($ancient-colors, primary-amber-dark) 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-size: 200% 200%;
+    animation: shimmer 3s ease-in-out infinite;
+  }
+
+  &-shadow {
+    text-shadow: 2px 2px 4px rgba(139, 69, 19, 0.2);
+  }
+}
+
+// 古风动画关键帧
+@keyframes shimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+// 古风动画类
+.fade-in-up {
+  animation: fadeInUp map-get($duration, slow) map-get($easing, ease-out-cubic) forwards;
+}
+
+.fade-in-down {
+  animation: fadeInDown map-get($duration, slow) map-get($easing, ease-out-cubic) forwards;
+}
+
+.fade-in-left {
+  animation: fadeInLeft map-get($duration, slow) map-get($easing, ease-out-cubic) forwards;
+}
+
+.fade-in-right {
+  animation: fadeInRight map-get($duration, slow) map-get($easing, ease-out-cubic) forwards;
+}
+
+// 响应式工具类
+.hidden-mobile {
+  @media (max-width: map-get($breakpoints, md)) {
+    display: none !important;
+  }
+}
+
+.hidden-desktop {
+  @media (min-width: map-get($breakpoints, lg)) {
+    display: none !important;
+  }
+}
+
+// 间距工具类
+@each $name, $value in $spacing {
+  .m-#{$name} { margin: $value; }
+  .mt-#{$name} { margin-top: $value; }
+  .mr-#{$name} { margin-right: $value; }
+  .mb-#{$name} { margin-bottom: $value; }
+  .ml-#{$name} { margin-left: $value; }
+  .mx-#{$name} { margin-left: $value; margin-right: $value; }
+  .my-#{$name} { margin-top: $value; margin-bottom: $value; }
+
+  .p-#{$name} { padding: $value; }
+  .pt-#{$name} { padding-top: $value; }
+  .pr-#{$name} { padding-right: $value; }
+  .pb-#{$name} { padding-bottom: $value; }
+  .pl-#{$name} { padding-left: $value; }
+  .px-#{$name} { padding-left: $value; padding-right: $value; }
+  .py-#{$name} { padding-top: $value; padding-bottom: $value; }
+}
+
+// 文本对齐工具类
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+// 显示工具类
+.block { display: block; }
+.inline { display: inline; }
+.inline-block { display: inline-block; }
+.flex { display: flex; }
+.inline-flex { display: inline-flex; }
+.grid { display: grid; }
+.hidden { display: none; }
+
+// Flexbox 工具类
+.flex-col { flex-direction: column; }
+.flex-row { flex-direction: row; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.justify-around { justify-content: space-around; }
+.items-center { align-items: center; }
+.items-start { align-items: flex-start; }
+.items-end { align-items: flex-end; }

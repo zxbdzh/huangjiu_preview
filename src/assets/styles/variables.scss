@@ -1,0 +1,124 @@
+// 古风色彩系统
+$ancient-colors: (
+  // 主色调 - 琥珀黄系
+  'primary-amber': #D4AF37,
+  'primary-amber-light': #F4E4BC,
+  'primary-amber-dark': #B8941F,
+  
+  // 深棕色调
+  'brown-dark': #3E2723,
+  'brown-medium': #5D4037,
+  'brown-light': #8D6E63,
+  
+  // 米白色系
+  'ivory': #FFFFF0,
+  'cream': #FFF8E1,
+  'beige': #F5F5DC,
+  
+  // 朱红色系
+  'vermilion': #C62828,
+  'vermilion-light': #EF5350,
+  'vermilion-dark': #B71C1C,
+  
+  // 墨色系
+  'ink-black': #1A1A1A,
+  'ink-gray': #424242,
+  'ink-light': #757575,
+  
+  // 青色系（瓷器青）
+  'celadon': #6B8E23,
+  'celadon-light': #8FBC8F,
+  'celadon-dark': #556B2F,
+  
+  // 紫檀色
+  'rosewood': #8B4513,
+  'rosewood-light': #A0522D,
+  
+  // 金色
+  'gold': #FFD700,
+  'gold-dark': #B8860B,
+  'gold-light': #FFF8DC
+);
+
+// 字体系统
+$font-family-ancient: 'STKaiti', 'KaiTi', '楷体', ' serif';
+$font-family-modern: 'PingFang SC', 'Microsoft YaHei', '微软雅黑', sans-serif;
+$font-family-title: 'STSong', 'SimSun', '宋体', serif;
+$font-family-decoration: 'STFangsong', 'FangSong', '仿宋', serif;
+
+// 字体大小
+$font-sizes: (
+  'title-hero': clamp(2.5rem, 5vw, 4rem),
+  'title-large': clamp(2rem, 4vw, 3rem),
+  'title-medium': clamp(1.5rem, 3vw, 2rem),
+  'title-small': clamp(1.25rem, 2.5vw, 1.5rem),
+  'body-large': clamp(1.125rem, 2vw, 1.25rem),
+  'body-medium': clamp(1rem, 1.8vw, 1.125rem),
+  'body-small': clamp(0.875rem, 1.5vw, 1rem),
+  'caption': clamp(0.75rem, 1.2vw, 0.875rem)
+);
+
+// 间距系统
+$spacing: (
+  'xs': 0.25rem,    // 4px
+  'sm': 0.5rem,     // 8px
+  'md': 1rem,       // 16px
+  'lg': 1.5rem,     // 24px
+  'xl': 2rem,       // 32px
+  '2xl': 3rem,      // 48px
+  '3xl': 4rem,      // 64px
+  '4xl': 6rem,      // 96px
+  '5xl': 8rem       // 128px
+);
+
+// 阴影系统（古风特色的柔和阴影）
+$shadows: (
+  'soft': 0 2px 8px rgba(62, 39, 35, 0.1),
+  'medium': 0 4px 16px rgba(62, 39, 35, 0.15),
+  'deep': 0 8px 32px rgba(62, 39, 35, 0.2),
+  'ancient': 0 4px 20px rgba(212, 175, 55, 0.15),
+  'card': 0 2px 12px rgba(139, 69, 19, 0.1)
+);
+
+// 边框半径（古风圆润设计）
+$border-radius: (
+  'none': 0,
+  'sm': 0.25rem,
+  'md': 0.5rem,
+  'lg': 0.75rem,
+  'xl': 1rem,
+  'full': 9999px
+);
+
+// 古风纹理图案
+$patterns: (
+  'cloud-pattern': 'url("data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23D4AF37" fill-opacity="0.05"%3E%3Cpath d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")',
+  'wave-pattern': 'url("data:image/svg+xml,%3Csvg width="100" height="20" viewBox="0 0 100 20" xmlns="http://www.w3.org/2000/svg"%3E%3Cpath d="M21.184 20c.357-.13.72-.264 1.088-.402l1.768-.661C33.64 15.347 39.647 14 50 14c10.271 0 15.362 1.222 24.629 4.928.955.383 1.869.74 2.75 1.072h6.225c-2.51-.73-5.139-1.691-8.233-2.928C65.888 13.278 60.562 12 50 12c-10.626 0-16.855 1.397-26.66 5.063l-1.767.662c-2.475.923-4.66 1.674-6.724 2.275h6.335zm0-20C13.258 2.892 8.077 4 0 4V2c5.744 0 9.951-.574 14.85-2h6.334zM77.38 0C85.239 2.966 90.502 4 100 4V2c-6.842 0-11.386-.542-16.396-2h-6.225zM0 14c8.44 0 13.718-1.21 22.272-4.402l1.768-.661C33.64 5.347 39.647 4 50 4c10.271 0 15.362 1.222 24.629 4.928C84.112 12.722 89.438 14 100 14v-2c-10.271 0-15.362-1.222-24.629-4.928C65.888 3.278 60.562 2 50 2 39.374 2 33.145 3.397 23.34 7.063l-1.767.662C13.223 10.84 8.163 12 0 12v2z" fill="%23D4AF37" fill-opacity="0.1" fill-rule="evenodd"/%3E%3C/svg%3E")'
+);
+
+// 断点系统
+$breakpoints: (
+  'sm': 640px,
+  'md': 768px,
+  'lg': 1024px,
+  'xl': 1280px,
+  '2xl': 1536px
+);
+
+// 动画时长
+$duration: (
+  'fast': 0.2s,
+  'normal': 0.3s,
+  'slow': 0.5s,
+  'slower': 0.8s,
+  'slowest': 1.2s
+);
+
+// 缓动函数
+$easing: (
+  'ease-in-quad': cubic-bezier(0.55, 0.085, 0.68, 0.53),
+  'ease-in-cubic': cubic-bezier(0.55, 0.055, 0.675, 0.19),
+  'ease-out-cubic': cubic-bezier(0.215, 0.61, 0.355, 1),
+  'ease-in-out-cubic': cubic-bezier(0.645, 0.045, 0.355, 1),
+  'ease-ancient': cubic-bezier(0.25, 0.46, 0.45, 0.94)
+);
