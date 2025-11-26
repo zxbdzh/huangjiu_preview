@@ -165,7 +165,7 @@ const experienceFeatures = ref<ExperienceFeature[]>([
     description: '趣味问答环节，测试您对黄酒文化的了解程度'
   },
   {
-    icon: '🎨',
+    icon: '🏨',
     title: '文化场景',
     description: '沉浸式古代酒坊场景，感受浓厚的传统文化氛围'
   }
@@ -214,14 +214,9 @@ const retryLoading = () => {
 }
 
 const toggleFullscreen = () => {
-  if (unityFrame.value) {
-    if (unityFrame.value.requestFullscreen) {
-      unityFrame.value.requestFullscreen()
-    } else if ((unityFrame.value as any).webkitRequestFullscreen) {
-      (unityFrame.value as any).webkitRequestFullscreen()
-    } else if ((unityFrame.value as any).msRequestFullscreen) {
-      (unityFrame.value as any).msRequestFullscreen()
-    }
+  // 向Unity实例发送全屏消息
+  if (unityFrame.value && unityFrame.value.contentWindow) {
+    unityFrame.value.contentWindow.postMessage('toggleFullscreen', '*')
   }
 }
 
@@ -268,16 +263,6 @@ onMounted(async () => {
   overflow: hidden;
 }
 
-.background-pattern {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  opacity: 0.2;
-  z-index: 1;
-}
-
 .section-header {
   text-align: center;
   margin-bottom: map-get($spacing, 4xl);
@@ -291,13 +276,13 @@ onMounted(async () => {
   }
 
   .section-title {
-    font-family: map-get($font-family-title, title);
+    font-family: $font-family-title;
     font-size: map-get($font-sizes, title-large);
     margin-bottom: map-get($spacing, lg);
   }
 
   .section-subtitle {
-    font-family: map-get($font-family-ancient, ancient);
+    font-family: $font-family-ancient;
     font-size: map-get($font-sizes, body-large);
     color: map-get($ancient-colors, brown-dark);
     margin-top: map-get($spacing, lg);
@@ -339,6 +324,12 @@ onMounted(async () => {
   height: 100%;
   border: none;
   background: transparent;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+  
+  &::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+  }
 }
 
 .unity-loading {
@@ -398,7 +389,7 @@ onMounted(async () => {
 }
 
 .loading-text {
-  font-family: map-get($font-family-ancient, ancient);
+  font-family: $font-family-ancient;
   font-size: map-get($font-sizes, body-large);
   margin-bottom: map-get($spacing, lg);
 }
@@ -441,7 +432,7 @@ onMounted(async () => {
   }
 
   h3 {
-    font-family: map-get($font-family-title, title);
+    font-family: $font-family-title;
     font-size: map-get($font-sizes, title-medium);
     margin-bottom: map-get($spacing, sm);
   }
@@ -490,7 +481,7 @@ onMounted(async () => {
     display: flex;
     align-items: center;
     gap: map-get($spacing, sm);
-    font-family: map-get($font-family-title, title);
+    font-family: $font-family-title;
     font-size: map-get($font-sizes, title-medium);
     color: map-get($ancient-colors, brown-dark);
     margin-bottom: map-get($spacing, lg);
@@ -505,7 +496,7 @@ onMounted(async () => {
       }
 
       h4 {
-        font-family: map-get($font-family-ancient, ancient);
+        font-family: $font-family-ancient;
         font-size: map-get($font-sizes, body-medium);
         color: map-get($ancient-colors, primary-amber);
         margin-bottom: map-get($spacing, xs);
@@ -525,7 +516,7 @@ onMounted(async () => {
 
   .features-title {
     text-align: center;
-    font-family: map-get($font-family-title, title);
+    font-family: $font-family-title;
     font-size: map-get($font-sizes, title-large);
     margin-bottom: map-get($spacing, 3xl);
   }
@@ -555,7 +546,7 @@ onMounted(async () => {
     }
 
     h4 {
-      font-family: map-get($font-family-title, title);
+      font-family: $font-family-title;
       font-size: map-get($font-sizes, title-medium);
       color: map-get($ancient-colors, brown-dark);
       margin-bottom: map-get($spacing, sm);

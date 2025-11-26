@@ -446,16 +446,6 @@ onMounted(() => {
   overflow: hidden;
 }
 
-.background-pattern {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  opacity: 0.2;
-  z-index: 1;
-}
-
 .section-header {
   text-align: center;
   margin-bottom: map-get($spacing, 4xl);
@@ -469,13 +459,13 @@ onMounted(() => {
   }
 
   .section-title {
-    font-family: map-get($font-family-title, title);
+    font-family: $font-family-title;
     font-size: map-get($font-sizes, title-large);
     margin-bottom: map-get($spacing, lg);
   }
 
   .section-subtitle {
-    font-family: map-get($font-family-ancient, ancient);
+    font-family: $font-family-ancient;
     font-size: map-get($font-sizes, body-large);
     color: map-get($ancient-colors, brown-dark);
     margin-top: map-get($spacing, lg);
@@ -497,7 +487,7 @@ onMounted(() => {
       display: flex;
       align-items: center;
       gap: map-get($spacing, sm);
-      font-family: map-get($font-family-title, title);
+      font-family: $font-family-title;
       font-size: map-get($font-sizes, title-medium);
       color: map-get($ancient-colors, brown-dark);
 
@@ -516,7 +506,7 @@ onMounted(() => {
       }
 
       .total-price {
-        font-family: map-get($font-family-ancient, ancient);
+        font-family: $font-family-ancient;
         font-size: map-get($font-sizes, title-medium);
         color: map-get($ancient-colors, vermilion);
         font-weight: bold;
@@ -551,7 +541,7 @@ onMounted(() => {
 
   .item-info {
     .item-name {
-      font-family: map-get($font-family-title, title);
+      font-family: $font-family-title;
       font-size: map-get($font-sizes, body-medium);
       color: map-get($ancient-colors, brown-dark);
       margin-bottom: map-get($spacing, xs);
@@ -579,7 +569,7 @@ onMounted(() => {
     }
 
     .quantity-value {
-      font-family: map-get($font-family-ancient, ancient);
+      font-family: $font-family-ancient;
       font-size: map-get($font-sizes, body-medium);
       color: map-get($ancient-colors, brown-dark);
       min-width: 30px;
@@ -594,7 +584,7 @@ onMounted(() => {
     gap: map-get($spacing, sm);
 
     .price {
-      font-family: map-get($font-family-ancient, ancient);
+      font-family: $font-family-ancient;
       font-size: map-get($font-sizes, body-medium);
       color: map-get($ancient-colors, vermilion);
       font-weight: bold;
@@ -622,7 +612,7 @@ onMounted(() => {
     display: flex;
     align-items: center;
     gap: map-get($spacing, sm);
-    font-family: map-get($font-family-title, title);
+    font-family: $font-family-title;
     font-size: map-get($font-sizes, title-medium);
     color: map-get($ancient-colors, brown-dark);
     margin-bottom: map-get($spacing, lg);
@@ -641,7 +631,7 @@ onMounted(() => {
     .filter-group {
       .filter-label {
         display: block;
-        font-family: map-get($font-family-ancient, ancient);
+        font-family: $font-family-ancient;
         font-size: map-get($font-sizes, body-medium);
         color: map-get($ancient-colors, brown-dark);
         margin-bottom: map-get($spacing, sm);
@@ -650,7 +640,7 @@ onMounted(() => {
       .ancient-select {
         width: 100%;
         padding: map-get($spacing, sm) map-get($spacing, md);
-        font-family: map-get($font-family-modern, modern);
+        font-family: $font-family-modern;
         font-size: map-get($font-sizes, body-medium);
         border: 2px solid map-get($ancient-colors, primary-amber);
         border-radius: map-get($border-radius, md);
@@ -676,7 +666,7 @@ onMounted(() => {
   margin-top: map-get($spacing, 2xl);
 
   .recommendations-title {
-    font-family: map-get($font-family-ancient, ancient);
+    font-family: $font-family-ancient;
     font-size: map-get($font-sizes, title-medium);
     color: map-get($ancient-colors, primary-amber);
     margin-bottom: map-get($spacing, lg);
@@ -713,14 +703,14 @@ onMounted(() => {
 
     .rec-info {
       h5 {
-        font-family: map-get($font-family-title, title);
+        font-family: $font-family-title;
         font-size: map-get($font-sizes, body-medium);
         color: map-get($ancient-colors, brown-dark);
         margin-bottom: map-get($spacing, sm);
       }
 
       .rec-price {
-        font-family: map-get($font-family-ancient, ancient);
+        font-family: $font-family-ancient;
         font-size: map-get($font-sizes, body-medium);
         color: map-get($ancient-colors, vermilion);
         font-weight: bold;
@@ -739,7 +729,7 @@ onMounted(() => {
 
   .process-title {
     text-align: center;
-    font-family: map-get($font-family-title, title);
+    font-family: $font-family-title;
     font-size: map-get($font-sizes, title-large);
     margin-bottom: map-get($spacing, 3xl);
   }
@@ -767,7 +757,7 @@ onMounted(() => {
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: map-get($font-family-title, title);
+      font-family: $font-family-title;
       font-size: map-get($font-sizes, body-large);
       color: map-get($ancient-colors, ivory);
       font-weight: bold;
@@ -777,7 +767,7 @@ onMounted(() => {
 
     .step-content {
       h4 {
-        font-family: map-get($font-family-title, title);
+        font-family: $font-family-title;
         font-size: map-get($font-sizes, body-medium);
         color: map-get($ancient-colors, brown-dark);
         margin-bottom: map-get($spacing, sm);
@@ -810,7 +800,7 @@ onMounted(() => {
 
   .guarantee-title {
     text-align: center;
-    font-family: map-get($font-family-title, title);
+    font-family: $font-family-title;
     font-size: map-get($font-sizes, title-large);
     margin-bottom: map-get($spacing, 3xl);
   }
@@ -832,7 +822,7 @@ onMounted(() => {
     }
 
     h4 {
-      font-family: map-get($font-family-title, title);
+      font-family: $font-family-title;
       font-size: map-get($font-sizes, title-medium);
       color: map-get($ancient-colors, brown-dark);
       margin-bottom: map-get($spacing, sm);
@@ -857,7 +847,7 @@ onMounted(() => {
 
 .checkout-summary {
   .checkout-title {
-    font-family: map-get($font-family-title, title);
+    font-family: $font-family-title;
     font-size: map-get($font-sizes, title-medium);
     color: map-get($ancient-colors, brown-dark);
     margin-bottom: map-get($spacing, lg);
@@ -876,7 +866,7 @@ onMounted(() => {
     }
 
     &.total {
-      font-family: map-get($font-family-ancient, ancient);
+      font-family: $font-family-ancient;
       font-size: map-get($font-sizes, title-medium);
       font-weight: bold;
       color: map-get($ancient-colors, vermilion);
@@ -943,7 +933,7 @@ onMounted(() => {
   }
 
   h3 {
-    font-family: map-get($font-family-title, title);
+    font-family: $font-family-title;
     font-size: map-get($font-sizes, title-medium);
     margin-bottom: map-get($spacing, sm);
     color: map-get($ancient-colors, brown-dark);
