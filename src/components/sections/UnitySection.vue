@@ -27,6 +27,7 @@
               class="unity-iframe"
               frameborder="0"
               allowfullscreen
+              scrolling="no"
               @load="onUnityLoad"
               @error="onUnityError"
             ></iframe>
@@ -329,6 +330,15 @@ onMounted(async () => {
   background: map-get($ancient-colors, brown-dark);
   border-radius: map-get($border-radius, md);
   overflow: hidden;
+  /* 确保容器本身不产生滚动条 */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  
+  &::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
 }
 
 .unity-iframe {
@@ -336,24 +346,38 @@ onMounted(async () => {
   height: 100%;
   border: none;
   background: transparent;
-  /* 完全隐藏滚动条 - 所有浏览器兼容 */
-  scrollbar-width: none; /* Firefox */
-  -ms-overflow-style: none; /* IE and Edge */
-  overflow: hidden; /* 强制隐藏滚动条 */
+  /* 强制隐藏所有滚动条 */
+  scrolling: no;
+  overflow: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   
   &::-webkit-scrollbar {
-    display: none; /* Chrome, Safari, Opera */
-    width: 0;
-    height: 0;
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    background: transparent !important;
   }
   
-  /* 额外的样式确保滚动条完全隐藏 */
   &::-webkit-scrollbar-track {
-    display: none;
+    display: none !important;
+    background: transparent !important;
   }
   
   &::-webkit-scrollbar-thumb {
-    display: none;
+    display: none !important;
+    background: transparent !important;
+  }
+  
+  &::-webkit-scrollbar-corner {
+    display: none !important;
+    background: transparent !important;
+  }
+  
+  /* 额外的安全措施 */
+  &::-webkit-scrollbar {
+    -webkit-appearance: none;
+    appearance: none;
   }
 }
 
