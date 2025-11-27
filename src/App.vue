@@ -8,11 +8,15 @@ import AppFooter from './components/common/AppFooter.vue'
 gsap.registerPlugin(ScrollTrigger)
 
 onMounted(() => {
+  console.log('App.vue onMounted - 开始初始化动画')
+  
   // 页面加载完成后的初始化动画
   gsap.from('body', {
     opacity: 0,
     duration: 1,
-    ease: 'power2.inOut'
+    ease: 'power2.inOut',
+    onStart: () => console.log('body opacity animation started'),
+    onComplete: () => console.log('body opacity animation completed')
   })
   
   // 背景色渐入动画
@@ -23,18 +27,27 @@ onMounted(() => {
     {
       backgroundColor: '#FFFFF0', // ivory颜色
       duration: 2.5,
-      ease: 'power2.out'
+      ease: 'power2.out',
+      onStart: () => console.log('background color animation started'),
+      onComplete: () => console.log('background color animation completed')
     }
   )
   
-  // 初始化滚动触发动画
-  initScrollAnimations()
+  // 延迟初始化滚动触发动画，确保DOM完全加载
+  setTimeout(() => {
+    console.log('开始初始化滚动动画')
+    initScrollAnimations()
+  }, 500)
 })
 
 const initScrollAnimations = () => {
+  console.log('initScrollAnimations 开始执行')
+  
   // 为所有section添加滚动显示动画
   const sections = document.querySelectorAll('section')
+  console.log(`找到 ${sections.length} 个 section 元素`)
   sections.forEach((section, index) => {
+    console.log(`处理第 ${index + 1} 个 section:`, section.className)
     gsap.from(section, {
       opacity: 0,
       y: 60,
@@ -60,8 +73,11 @@ const initScrollAnimations = () => {
 }
 
 const initParallaxEffects = () => {
+  console.log('initParallaxEffects 开始执行')
+  
   // 背景纹理视差
   const backgroundPatterns = document.querySelectorAll('.background-pattern')
+  console.log(`找到 ${backgroundPatterns.length} 个 .background-pattern 元素`)
   backgroundPatterns.forEach(pattern => {
     gsap.to(pattern, {
       yPercent: -30,
@@ -77,6 +93,7 @@ const initParallaxEffects = () => {
   
   // 标题视差效果
   const titles = document.querySelectorAll('.section-title')
+  console.log(`找到 ${titles.length} 个 .section-title 元素`)
   titles.forEach(title => {
     gsap.to(title, {
       yPercent: -20,
@@ -90,13 +107,16 @@ const initParallaxEffects = () => {
     })
   })
 }
-}
 
 const initCardAnimations = () => {
+  console.log('initCardAnimations 开始执行')
   const cards = document.querySelectorAll('.ancient-card')
-  cards.forEach(card => {
+  console.log(`找到 ${cards.length} 个 .ancient-card 元素`)
+  cards.forEach((card, index) => {
+    console.log(`处理第 ${index + 1} 个 ancient-card`)
     // 鼠标进入动画
     card.addEventListener('mouseenter', () => {
+      console.log('鼠标进入卡片')
       gsap.to(card, {
         y: -8,
         scale: 1.02,
@@ -108,6 +128,7 @@ const initCardAnimations = () => {
     
     // 鼠标离开动画
     card.addEventListener('mouseleave', () => {
+      console.log('鼠标离开卡片')
       gsap.to(card, {
         y: 0,
         scale: 1,
@@ -120,10 +141,14 @@ const initCardAnimations = () => {
 }
 
 const initButtonAnimations = () => {
+  console.log('initButtonAnimations 开始执行')
   const buttons = document.querySelectorAll('.ancient-btn')
-  buttons.forEach(btn => {
+  console.log(`找到 ${buttons.length} 个 .ancient-btn 元素`)
+  buttons.forEach((btn, index) => {
+    console.log(`处理第 ${index + 1} 个 ancient-btn`)
     // 点击涟漪效果
     btn.addEventListener('click', (e: Event) => {
+      console.log('按钮被点击')
       const mouseEvent = e as MouseEvent
       const ripple = document.createElement('span')
       ripple.className = 'ripple-effect'
@@ -148,7 +173,10 @@ const initButtonAnimations = () => {
           opacity: 0,
           duration: 0.6,
           ease: 'power2.out',
-          onComplete: () => ripple.remove()
+          onComplete: () => {
+            console.log('涟漪动画完成')
+            ripple.remove()
+          }
         }
       )
     })
