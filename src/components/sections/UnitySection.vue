@@ -441,6 +441,7 @@ onMounted(async () => {
   font-family: $font-family-ancient;
   font-size: map-get($font-sizes, body-large);
   margin-bottom: map-get($spacing, lg);
+  color: white;
 }
 
 .loading-progress {
@@ -642,6 +643,13 @@ onMounted(async () => {
 
   .features-grid {
     grid-template-columns: 1fr;
+  }
+
+  // 在移动端隐藏装饰边框
+  .unity-wrapper {
+    .ancient-decoration {
+      display: none !important;
+    }
   }
 }
 </style>
