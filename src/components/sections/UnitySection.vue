@@ -646,10 +646,16 @@ onMounted(async () => {
   }
 
   // 在移动端隐藏装饰边框
-  .unity-wrapper {
-    .ancient-decoration {
-      display: none !important;
-    }
+  .unity-wrapper .ancient-decoration {
+    display: none !important;
+  }
+  
+  // 强制隐藏所有可能的装饰元素
+  .ancient-decoration.top-left,
+  .ancient-decoration.top-right,
+  .ancient-decoration.bottom-left,
+  .ancient-decoration.bottom-right {
+    display: none !important;
   }
 }
 </style>
