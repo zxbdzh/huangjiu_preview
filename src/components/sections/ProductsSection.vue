@@ -602,17 +602,17 @@ onMounted(() => {
   max-width: 800px;
   max-height: 90vh;
   overflow-y: auto;
-  background: map-get($ancient-colors, ivory) !important;
-  border: 2px solid map-get($ancient-colors, primary-amber);
+  background: #FFFFF0 !important;
+  border: 2px solid #D4AF37;
   box-shadow: map-get($shadows, deep);
-  color: map-get($ancient-colors, ink-black) !important; // 确保文字清晰
+  color: #1A1A1A !important; // 确保文字清晰
   
   // 强制覆盖ancient-card的任何透明或背景问题
   &::before {
     background: linear-gradient(90deg, 
-      map-get($ancient-colors, primary-amber) 0%, 
-      map-get($ancient-colors, gold) 50%, 
-      map-get($ancient-colors, primary-amber) 100%) !important;
+      #D4AF37 0%, 
+      #FFD700 50%, 
+      #D4AF37 100%) !important;
   }
 
   .modal-close {
