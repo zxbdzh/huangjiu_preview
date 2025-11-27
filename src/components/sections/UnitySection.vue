@@ -343,6 +343,69 @@ onMounted(async () => {
   @media (max-width: map-get($breakpoints, lg)) {
     grid-template-columns: 1fr;
     gap: map-get($spacing, 2xl);
+    justify-items: center; // 居中对齐
+  }
+}
+
+// 移动端提示样式
+.unity-mobile {
+  width: 100%;
+  max-width: 600px; // 限制最大宽度
+  margin: 0 auto; // 水平居中
+  
+  .mobile-notice {
+    text-align: center;
+    padding: map-get($spacing, 3xl);
+    background: linear-gradient(135deg, 
+      map-get($ancient-colors, primary-amber-light) 0%, 
+      map-get($ancient-colors, cream) 100%);
+    border: 2px solid map-get($ancient-colors, primary-amber);
+    
+    .notice-icon {
+      font-size: 4rem;
+      margin-bottom: map-get($spacing, lg);
+      display: block;
+    }
+    
+    .notice-title {
+      font-family: $font-family-title;
+      font-size: map-get($font-sizes, title-large);
+      color: map-get($ancient-colors, brown-dark);
+      margin-bottom: map-get($spacing, lg);
+    }
+    
+    .notice-description {
+      font-size: map-get($font-sizes, body-medium);
+      line-height: 1.6;
+      color: map-get($ancient-colors, ink-gray);
+      margin-bottom: map-get($spacing, 2xl);
+    }
+    
+    .notice-features {
+      display: flex;
+      flex-direction: column;
+      gap: map-get($spacing, md);
+      margin-bottom: map-get($spacing, 2xl);
+      
+      .feature-item {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: map-get($spacing, sm);
+        font-size: map-get($font-sizes, body-small);
+        color: map-get($ancient-colors, brown-dark);
+        
+        .feature-icon {
+          font-size: map-get($font-sizes, body-medium);
+        }
+      }
+    }
+    
+    .notice-tip {
+      font-family: $font-family-ancient;
+      color: map-get($ancient-colors, primary-amber);
+      font-style: italic;
+    }
   }
 }
 
@@ -697,64 +760,7 @@ onMounted(async () => {
   }
 }
 
-// 移动端提示样式
-.unity-mobile {
-  .mobile-notice {
-    text-align: center;
-    padding: map-get($spacing, 3xl);
-    background: linear-gradient(135deg, 
-      map-get($ancient-colors, primary-amber-light) 0%, 
-      map-get($ancient-colors, cream) 100%);
-    border: 2px solid map-get($ancient-colors, primary-amber);
-    
-    .notice-icon {
-      font-size: 4rem;
-      margin-bottom: map-get($spacing, lg);
-      display: block;
-    }
-    
-    .notice-title {
-      font-family: $font-family-title;
-      font-size: map-get($font-sizes, title-large);
-      color: map-get($ancient-colors, brown-dark);
-      margin-bottom: map-get($spacing, lg);
-    }
-    
-    .notice-description {
-      font-size: map-get($font-sizes, body-medium);
-      line-height: 1.6;
-      color: map-get($ancient-colors, ink-gray);
-      margin-bottom: map-get($spacing, 2xl);
-    }
-    
-    .notice-features {
-      display: flex;
-      flex-direction: column;
-      gap: map-get($spacing, md);
-      margin-bottom: map-get($spacing, 2xl);
-      
-      .feature-item {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: map-get($spacing, sm);
-        font-size: map-get($font-sizes, body-small);
-        color: map-get($ancient-colors, brown-dark);
-        
-        .feature-icon {
-          font-size: map-get($font-sizes, body-medium);
-        }
-      }
-    }
-    
-    .notice-tip {
-      font-family: $font-family-ancient;
-      color: map-get($ancient-colors, primary-amber);
-      font-style: italic;
-    }
-  }
-}
-
+// 小屏幕设备优化
 @media (max-width: map-get($breakpoints, md)) {
   .unity-mobile {
     .mobile-notice {
