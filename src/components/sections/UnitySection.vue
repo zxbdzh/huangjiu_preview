@@ -740,6 +740,7 @@ onMounted(async () => {
   .unity-container {
     grid-template-columns: 1fr;
     gap: map-get($spacing, 2xl);
+    justify-items: center; // 仅在移动端居中
   }
 
   .features-grid {
