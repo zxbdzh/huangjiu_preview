@@ -25,7 +25,7 @@
             <div class="unity-iframe-container">
               <iframe
                 ref="unityFrame"
-                src="/game/"
+                :src="unityWebglUrl"
                 class="unity-iframe"
                 frameborder="0"
                 allowfullscreen
@@ -180,6 +180,7 @@ const loadingProgress = ref(0)
 const isUnityReady = ref(false)
 const isSoundOn = ref(true)
 const errorMessage = ref('')
+const unityWebglUrl = import.meta.env.VITE_UNITY_WEBGL_URL || '/game/'
 
 const experienceFeatures = ref<ExperienceFeature[]>([
   {
@@ -247,23 +248,49 @@ const retryLoading = () => {
 }
 
 const toggleFullscreen = () => {
-  // 向Unity实例发送全屏消息，触发Unity内部的全屏功能
+  console.log('=== 智能全屏方案 ===')
+  
+  // 1. 先尝试Unity全屏（保持原有逻辑）
   if (unityFrame.value && unityFrame.value.contentWindow) {
-    // 发送消息让Unity内部执行全屏操作
-    unityFrame.value.contentWindow.postMessage({
-      type: 'fullscreen'
-    }, '*')
+    console.log('1. 发送Unity全屏消息')
     
-    // 备用方案：直接调用Unity的全屏函数
+    const message = { type: 'fullscreen' }
+    console.log('2. Unity消息:', message)
+    unityFrame.value.contentWindow.postMessage(message, '*')
+    
+    // 2. 500ms后检查Unity是否响应，如果没响应就用浏览器API
     setTimeout(() => {
-      try {
-        unityFrame.value?.contentWindow?.postMessage('triggerFullscreen', '*')
-      } catch (error) {
-        console.log('Fullscreen trigger failed:', error)
+      console.log('3. 检查Unity是否响应全屏...')
+      
+      if (!document.fullscreenElement) {
+        console.log('4. Unity未响应，使用浏览器全屏API')
+        
+        // 尝试浏览器全屏作为备选方案
+        const iframe = document.querySelector('.unity-iframe')
+        const container = document.querySelector('.unity-iframe-container')
+        
+        // 优先尝试iframe全屏
+        if (iframe?.requestFullscreen) {
+          iframe.requestFullscreen().catch(err => {
+            console.error('5. iframe全屏失败:', err)
+            // 备选容器全屏
+            container?.requestFullscreen?.().catch(console.error)
+          })
+        } else if (container?.requestFullscreen) {
+          console.log('6. 使用容器全屏')
+          container.requestFullscreen().catch(console.error)
+        } else {
+          console.warn('7. 浏览器不支持全屏API')
+        }
+      } else {
+        console.log('8. Unity成功响应全屏')
       }
-    }, 100)
+    }, 500)
+  } else {
+    console.error('0. iframe或contentWindow不存在')
   }
 }
+
 
 const toggleSound = () => {
   isSoundOn.value = !isSoundOn.value
