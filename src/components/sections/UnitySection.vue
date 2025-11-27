@@ -12,101 +12,133 @@
 
       <!-- Unity WebGL 容器 -->
       <div class="unity-container fade-in-up">
-        <div class="unity-wrapper ancient-card">
-          <!-- 装饰边框 -->
-          <div class="ancient-decoration top-left"></div>
-          <div class="ancient-decoration top-right"></div>
-          <div class="ancient-decoration bottom-left"></div>
-          <div class="ancient-decoration bottom-right"></div>
-          
-          <!-- Unity WebGL iframe -->
-          <div class="unity-iframe-container">
-            <iframe
-              ref="unityFrame"
-              src="/game/"
-              class="unity-iframe"
-              frameborder="0"
-              allowfullscreen
-              scrolling="no"
-              @load="onUnityLoad"
-              @error="onUnityError"
-            ></iframe>
+        <!-- 桌面端Unity体验 -->
+        <div class="unity-desktop">
+          <div class="unity-wrapper ancient-card">
+            <!-- 装饰边框 -->
+            <div class="ancient-decoration top-left"></div>
+            <div class="ancient-decoration top-right"></div>
+            <div class="ancient-decoration bottom-left"></div>
+            <div class="ancient-decoration bottom-right"></div>
             
-            <!-- 加载状态 -->
-            <div v-if="isLoading" class="unity-loading">
-              <div class="loading-spinner">
-                <div class="spinner-ring"></div>
-                <div class="spinner-ring"></div>
-                <div class="spinner-ring"></div>
+            <!-- Unity WebGL iframe -->
+            <div class="unity-iframe-container">
+              <iframe
+                ref="unityFrame"
+                src="/game/"
+                class="unity-iframe"
+                frameborder="0"
+                allowfullscreen
+                scrolling="no"
+                @load="onUnityLoad"
+                @error="onUnityError"
+              ></iframe>
+              
+              <!-- 加载状态 -->
+              <div v-if="isLoading" class="unity-loading">
+                <div class="loading-spinner">
+                  <div class="spinner-ring"></div>
+                  <div class="spinner-ring"></div>
+                  <div class="spinner-ring"></div>
+                </div>
+                <p class="loading-text">正在加载互动体验...</p>
+                <div class="loading-progress">
+                  <div class="progress-bar" :style="{ width: loadingProgress + '%' }"></div>
+                </div>
               </div>
-              <p class="loading-text">正在加载互动体验...</p>
-              <div class="loading-progress">
-                <div class="progress-bar" :style="{ width: loadingProgress + '%' }"></div>
+              
+              <!-- 错误状态 -->
+              <div v-if="hasError" class="unity-error">
+                <div class="error-icon">⚠️</div>
+                <h3>加载失败</h3>
+                <p>{{ errorMessage }}</p>
+                <button class="ancient-btn primary" @click="retryLoading">
+                  重新加载
+                </button>
               </div>
             </div>
-            
-            <!-- 错误状态 -->
-            <div v-if="hasError" class="unity-error">
-              <div class="error-icon">⚠️</div>
-              <h3>加载失败</h3>
-              <p>{{ errorMessage }}</p>
-              <button class="ancient-btn primary" @click="retryLoading">
-                重新加载
+
+            <!-- 控制面板 -->
+            <div class="unity-controls" v-if="!isLoading && !hasError">
+              <button 
+                class="control-btn ancient-btn secondary"
+                @click="toggleFullscreen"
+                :disabled="!isUnityReady"
+              >
+                <span class="btn-icon">⛶</span>
+                <span>全屏体验</span>
+              </button>
+              
+              <button 
+                class="control-btn ancient-btn secondary"
+                @click="toggleSound"
+                :disabled="!isUnityReady"
+              >
+                <span class="btn-icon">{{ isSoundOn ? '🔊' : '🔇' }}</span>
+                <span>{{ isSoundOn ? '静音' : '开启声音' }}</span>
+              </button>
+              
+              <button 
+                class="control-btn ancient-btn secondary"
+                @click="restartExperience"
+                :disabled="!isUnityReady"
+              >
+                <span class="btn-icon">↻</span>
+                <span>重新开始</span>
               </button>
             </div>
           </div>
 
-          <!-- 控制面板 -->
-          <div class="unity-controls" v-if="!isLoading && !hasError">
-            <button 
-              class="control-btn ancient-btn secondary"
-              @click="toggleFullscreen"
-              :disabled="!isUnityReady"
-            >
-              <span class="btn-icon">⛶</span>
-              <span>全屏体验</span>
-            </button>
-            
-            <button 
-              class="control-btn ancient-btn secondary"
-              @click="toggleSound"
-              :disabled="!isUnityReady"
-            >
-              <span class="btn-icon">{{ isSoundOn ? '🔊' : '🔇' }}</span>
-              <span>{{ isSoundOn ? '静音' : '开启声音' }}</span>
-            </button>
-            
-            <button 
-              class="control-btn ancient-btn secondary"
-              @click="restartExperience"
-              :disabled="!isUnityReady"
-            >
-              <span class="btn-icon">↻</span>
-              <span>重新开始</span>
-            </button>
+          <!-- 体验说明 -->
+          <div class="experience-info fade-in-up">
+            <div class="info-card ancient-card">
+              <h3 class="info-title">
+                <span class="info-icon">🎮</span>
+                体验说明
+              </h3>
+              <div class="info-content">
+                <div class="info-item">
+                  <h4>🖱️ 鼠标操作</h4>
+                  <p>使用鼠标拖拽旋转视角，滚轮缩放场景</p>
+                </div>
+                <div class="info-item">
+                  <h4>⌨️ 键盘控制</h4>
+                  <p>WASD移动，空格跳跃，ESC退出全屏</p>
+                </div>
+                <div class="info-item">
+                  <h4>📱 触屏操作</h4>
+                  <p>单指滑动旋转，双指缩放，点击互动</p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- 体验说明 -->
-        <div class="experience-info fade-in-up">
-          <div class="info-card ancient-card">
-            <h3 class="info-title">
-              <span class="info-icon">🎮</span>
-              体验说明
-            </h3>
-            <div class="info-content">
-              <div class="info-item">
-                <h4>🖱️ 鼠标操作</h4>
-                <p>使用鼠标拖拽旋转视角，滚轮缩放场景</p>
+        <!-- 移动端提示 -->
+        <div class="unity-mobile">
+          <div class="mobile-notice ancient-card">
+            <div class="notice-icon">💻</div>
+            <h3 class="notice-title">互动体验</h3>
+            <p class="notice-description">
+              为获得最佳体验效果，建议使用PC端访问此页面。
+              Unity WebGL互动体验需要更大的屏幕和精确的操作控制。
+            </p>
+            <div class="notice-features">
+              <div class="feature-item">
+                <span class="feature-icon">🖱️</span>
+                <span>精确鼠标控制</span>
               </div>
-              <div class="info-item">
-                <h4>⌨️ 键盘控制</h4>
-                <p>WASD移动，空格跳跃，ESC退出全屏</p>
+              <div class="feature-item">
+                <span class="feature-icon">⌨️</span>
+                <span>完整键盘操作</span>
               </div>
-              <div class="info-item">
-                <h4>📱 触屏操作</h4>
-                <p>单指滑动旋转，双指缩放，点击互动</p>
+              <div class="feature-item">
+                <span class="feature-icon">🖥️</span>
+                <span>大屏视觉效果</span>
               </div>
+            </div>
+            <div class="notice-tip">
+              <small>💡 提示：您可以在电脑上访问此网站体验完整的3D互动内容</small>
             </div>
           </div>
         </div>
@@ -621,24 +653,30 @@ onMounted(async () => {
   }
 }
 
-@media (max-width: map-get($breakpoints, md)) {
-  .unity-iframe-container {
-    height: 400px;
+// 桌面端显示Unity，隐藏移动端提示
+@media (min-width: map-get($breakpoints, lg)) {
+  .unity-desktop {
+    display: block;
   }
+  
+  .unity-mobile {
+    display: none;
+  }
+}
 
-  .unity-controls {
-    .control-btn {
-      padding: map-get($spacing, xs) map-get($spacing, md);
-      font-size: map-get($font-sizes, body-small);
-
-      .btn-icon {
-        font-size: map-get($font-sizes, body-small);
-      }
-
-      span:last-child {
-        display: none;
-      }
-    }
+// 移动端隐藏Unity，显示提示
+@media (max-width: map-get($breakpoints, lg)) {
+  .unity-desktop {
+    display: none;
+  }
+  
+  .unity-mobile {
+    display: block;
+  }
+  
+  .unity-container {
+    grid-template-columns: 1fr;
+    gap: map-get($spacing, 2xl);
   }
 
   .features-grid {
@@ -656,6 +694,94 @@ onMounted(async () => {
   .ancient-decoration.bottom-left,
   .ancient-decoration.bottom-right {
     display: none !important;
+  }
+}
+
+// 移动端提示样式
+.unity-mobile {
+  .mobile-notice {
+    text-align: center;
+    padding: map-get($spacing, 3xl);
+    background: linear-gradient(135deg, 
+      map-get($ancient-colors, primary-amber-light) 0%, 
+      map-get($ancient-colors, cream) 100%);
+    border: 2px solid map-get($ancient-colors, primary-amber);
+    
+    .notice-icon {
+      font-size: 4rem;
+      margin-bottom: map-get($spacing, lg);
+      display: block;
+    }
+    
+    .notice-title {
+      font-family: $font-family-title;
+      font-size: map-get($font-sizes, title-large);
+      color: map-get($ancient-colors, brown-dark);
+      margin-bottom: map-get($spacing, lg);
+    }
+    
+    .notice-description {
+      font-size: map-get($font-sizes, body-medium);
+      line-height: 1.6;
+      color: map-get($ancient-colors, ink-gray);
+      margin-bottom: map-get($spacing, 2xl);
+    }
+    
+    .notice-features {
+      display: flex;
+      flex-direction: column;
+      gap: map-get($spacing, md);
+      margin-bottom: map-get($spacing, 2xl);
+      
+      .feature-item {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: map-get($spacing, sm);
+        font-size: map-get($font-sizes, body-small);
+        color: map-get($ancient-colors, brown-dark);
+        
+        .feature-icon {
+          font-size: map-get($font-sizes, body-medium);
+        }
+      }
+    }
+    
+    .notice-tip {
+      font-family: $font-family-ancient;
+      color: map-get($ancient-colors, primary-amber);
+      font-style: italic;
+    }
+  }
+}
+
+@media (max-width: map-get($breakpoints, md)) {
+  .unity-mobile {
+    .mobile-notice {
+      padding: map-get($spacing, 2xl) map-get($spacing, lg);
+      
+      .notice-icon {
+        font-size: 3rem;
+      }
+      
+      .notice-title {
+        font-size: map-get($font-sizes, title-medium);
+      }
+      
+      .notice-description {
+        font-size: map-get($font-sizes, body-small);
+      }
+      
+      .notice-features {
+        .feature-item {
+          font-size: map-get($font-sizes, body-small);
+          
+          .feature-icon {
+            font-size: map-get($font-sizes, body-small);
+          }
+        }
+      }
+    }
   }
 }
 </style>
