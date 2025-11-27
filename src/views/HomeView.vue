@@ -1,5 +1,5 @@
 <template>
-  <div class="home-view">
+  <div class="home-view home-view-container" data-home-view>
     <!-- Hero 区域 -->
     <HeroSection />
     

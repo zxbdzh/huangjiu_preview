@@ -35,10 +35,11 @@ onMounted(() => {
   })
   
   // 延迟初始化滚动触发动画，确保DOM完全加载
+  // 生产环境可能需要更长的等待时间
   setTimeout(() => {
     console.log('开始初始化滚动动画')
     initScrollAnimations()
-  }, 500)
+  }, 1000) // 增加延迟时间到1秒
 })
 
 const initScrollAnimations = () => {
@@ -76,6 +77,57 @@ const initScrollAnimations = () => {
 const initParallaxEffects = () => {
   console.log('initParallaxEffects 开始执行')
   
+  // 多重选择器策略，确保在生产环境中也能找到元素
+  const homeViewSelectors = [
+    '.home-view',
+    '[data-home-view]',
+    '.home-view-container',
+    'main > div',
+    '.router-view > div'
+  ]
+  
+  let homeViewElement: Element | null = null
+  for (const selector of homeViewSelectors) {
+    homeViewElement = document.querySelector(selector)
+    if (homeViewElement) {
+      console.log(`使用选择器 ${selector} 成功找到home-view元素`)
+      break
+    }
+  }
+  
+  if (!homeViewElement) {
+    // 使用重试机制
+    let retries = 0
+    const maxRetries = 10
+    
+    const retryFindElement = () => {
+      for (const selector of homeViewSelectors) {
+        homeViewElement = document.querySelector(selector)
+        if (homeViewElement) {
+          console.log(`重试第${retries + 1}次，使用选择器 ${selector} 找到home-view元素`)
+          break
+        }
+      }
+      
+      if (homeViewElement) {
+        initParallaxForElement(homeViewElement)
+      } else if (retries < maxRetries) {
+        retries++
+        console.log(`未找到home-view元素，第${retries + 1}次重试`)
+        setTimeout(retryFindElement, 200)
+      } else {
+        console.warn('多次重试后仍无法找到home-view元素，跳过视差效果初始化')
+      }
+    }
+    
+    retryFindElement()
+    return
+  }
+  
+  initParallaxForElement(homeViewElement)
+}
+
+const initParallaxForElement = (homeViewElement: Element) => {
   // 背景纹理视差
   const backgroundPatterns = document.querySelectorAll('.background-pattern')
   console.log(`找到 ${backgroundPatterns.length} 个 .background-pattern 元素`)
@@ -84,7 +136,7 @@ const initParallaxEffects = () => {
       yPercent: -30,
       ease: 'none',
       scrollTrigger: {
-        trigger: '.home-view',
+        trigger: homeViewElement,
         start: 'top top',
         end: 'bottom top',
         scrub: 1
