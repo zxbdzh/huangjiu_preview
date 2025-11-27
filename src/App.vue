@@ -10,6 +10,9 @@ gsap.registerPlugin(ScrollTrigger)
 onMounted(() => {
   console.log('App.vue onMounted - 开始初始化动画')
   
+  // 首先设置初始背景色
+  document.body.style.backgroundColor = '#424242'
+  
   // 页面加载完成后的初始化动画
   gsap.from('body', {
     opacity: 0,
@@ -19,19 +22,17 @@ onMounted(() => {
     onComplete: () => console.log('body opacity animation completed')
   })
   
-  // 背景色渐入动画
-  gsap.fromTo('body', 
-    {
-      backgroundColor: '#424242' // ink-light颜色
+  // 背景色渐入动画 - 使用更强制的方式
+  gsap.to('body', {
+    backgroundColor: '#FFFFF0', // ivory颜色
+    duration: 2.5,
+    ease: 'power2.out',
+    onStart: () => {
+      console.log('background color animation started')
+      document.body.style.backgroundColor = '#424242'
     },
-    {
-      backgroundColor: '#FFFFF0', // ivory颜色
-      duration: 2.5,
-      ease: 'power2.out',
-      onStart: () => console.log('background color animation started'),
-      onComplete: () => console.log('background color animation completed')
-    }
-  )
+    onComplete: () => console.log('background color animation completed')
+  })
   
   // 延迟初始化滚动触发动画，确保DOM完全加载
   setTimeout(() => {
