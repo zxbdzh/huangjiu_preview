@@ -604,6 +604,8 @@ onMounted(() => {
   overflow-y: auto;
   background: map-get($ancient-colors, ivory);
   border: 2px solid map-get($ancient-colors, primary-amber);
+  box-shadow: map-get($shadows, deep);
+  color: map-get($ancient-colors, ink-black); // 确保文字清晰
 
   .modal-close {
     position: absolute;
