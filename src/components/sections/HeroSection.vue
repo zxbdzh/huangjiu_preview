@@ -498,4 +498,12 @@ onMounted(() => {
   transform: translateX(30px);
   transition: all map-get($duration, slower) map-get($easing, ease-out-cubic);
 }
+
+// 移动端响应式
+@media (max-width: map-get($breakpoints, lg)) {
+  // 在移动端隐藏右侧视觉装饰
+  .hero-visual {
+    display: none !important;
+  }
+}
 </style>
