@@ -199,6 +199,7 @@ onMounted(() => {
 }
 
 .footer-content {
+  margin-top: 100px;
   display: grid;
   grid-template-columns: 1fr 1fr 1fr 1fr;
   gap: map-get($spacing, 3xl);
