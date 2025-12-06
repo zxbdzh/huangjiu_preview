@@ -1,3 +1,6 @@
 *.data filter=lfs diff=lfs merge=lfs -text
 *.wasm filter=lfs diff=lfs merge=lfs -text
 *.framework.js filter=lfs diff=lfs merge=lfs -text
+game/Build/output.framework.js filter=lfs diff=lfs merge=lfs -text
+game/Build/output.wasm filter=lfs diff=lfs merge=lfs -text
+game/Build/output.data filter=lfs diff=lfs merge=lfs -text
