@@ -1,5 +1,7 @@
 # 黄酒文化展示 Demo 项目
 
+[English](README.en.md)
+
 ## 项目简介
 
 这是一个基于 Vue 3 + TypeScript + Vite 的现代化古风Web应用，用于展示黄酒文化背景、产品介绍和Unity WebGL作品。项目采用响应式设计，具有优雅的古风UI界面和流畅的动画效果。
